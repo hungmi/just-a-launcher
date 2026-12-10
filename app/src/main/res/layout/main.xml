@@ -1,16 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
-<GridView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/grid"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:padding="48dp"
-    android:clipToPadding="false"
-    android:numColumns="auto_fit"
-    android:columnWidth="160dp"
-    android:horizontalSpacing="16dp"
-    android:verticalSpacing="16dp"
-    android:stretchMode="spacingWidthUniform"
-    android:listSelector="@drawable/focus_frame"
-    android:drawSelectorOnTop="true"
-    android:scrollbars="none"
-    android:focusable="true" />
+    android:layout_height="match_parent">
+
+    <GridView
+        android:id="@+id/grid"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="48dp"
+        android:clipToPadding="false"
+        android:numColumns="auto_fit"
+        android:columnWidth="160dp"
+        android:horizontalSpacing="16dp"
+        android:verticalSpacing="16dp"
+        android:stretchMode="spacingWidthUniform"
+        android:listSelector="@drawable/focus_frame"
+        android:drawSelectorOnTop="true"
+        android:scrollbars="none"
+        android:focusable="true" />
+
+    <ImageView
+        android:id="@+id/hidden_badge"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="16dp"
+        android:layout_marginRight="20dp"
+        android:src="@drawable/ic_hide"
+        android:alpha="0.45"
+        android:visibility="gone"
+        android:importantForAccessibility="no" />
+
+    <LinearLayout
+        android:id="@+id/menu"
+        android:layout_width="160dp"
+        android:layout_height="90dp"
+        android:layout_gravity="top|start"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:background="@drawable/menu_bg"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/action_move"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginLeft="3dp"
+            android:layout_marginRight="3dp"
+            android:padding="10dp"
+            android:src="@drawable/ic_move"
+            android:importantForAccessibility="no" />
+
+        <ImageView
+            android:id="@+id/action_hide"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginLeft="3dp"
+            android:layout_marginRight="3dp"
+            android:padding="10dp"
+            android:src="@drawable/ic_hide"
+            android:importantForAccessibility="no" />
+
+        <ImageView
+            android:id="@+id/action_show_hidden"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginLeft="3dp"
+            android:layout_marginRight="3dp"
+            android:padding="10dp"
+            android:src="@drawable/ic_show"
+            android:importantForAccessibility="no" />
+    </LinearLayout>
+</FrameLayout>
