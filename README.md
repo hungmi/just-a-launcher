@@ -108,8 +108,16 @@ curl -LO https://github.com/hungmi/just-a-launcher/releases/latest/download/inst
 
 D-pad 移動、OK 開 app、HOME 回首頁。「設定」用系統設定 app 那格（齒輪）。
 
-排順序：焦點停在要移的那格，長按 OK，那格變半透明，用方向鍵移到想要的位置，按 OK 或返回放下。
-每格都能移，順序會記住；之後新裝的 app 排在最後。
+長按 OK 會在那格上方跳出純圖示選單（左右切換、OK 執行、返回關閉）：
+
+![長按純圖示選單](docs/screenshot-menu.png)
+
+- **移動（四向箭頭，預設選中）**：那格變半透明，用方向鍵移到想要的位置，按 OK 或返回放下。每格都能移，順序會記住；之後新裝的 app 排在最後
+- **應用程式資訊（ⓘ）**：直接打開該 app 的系統資訊頁（強制停止、清除快取、解除安裝等）；輸入端那格沒有此選項
+- **隱藏（斜線眼睛）**：把這格從首頁藏起來，方便收掉移不掉的廠商預裝 app（至少會保留一格，避免首頁全空）
+- **顯示已隱藏（張開眼睛）**：目前有隱藏的 app 時才會出現。進入後只列出被隱藏的 app（半透明、右上角有斜線眼睛提示），按 OK 立即取消隱藏，按返回或 HOME 離開
+
+![已隱藏的 app 列表](docs/screenshot-hidden.png)
 
 最後一格（HDMI 插頭圖示）打開 Google TV 內建的輸入端選單（HDMI 1 / HDMI 2 / …），跟遙控器的訊號源鍵是同一個畫面。
 裝置沒有這個內建選單（`com.google.android.tv.inputplayer`）就不會出現這格。
@@ -121,10 +129,10 @@ D-pad 移動、OK 開 app、HOME 回首頁。「設定」用系統設定 app 那
   才不會在自己的首頁裡多一格自己
 - **Google TV 機型停用了 setupwraith**（腳本和手動第 5 步都會）：之後要新增 Google 帳號或 Play 商店要求重新登入時，
   先 `adb shell pm enable --user 0 com.google.android.tungsten.setupwraith`，弄完再停用
-- **畫面零文字**，HDMI 那格也只有圖示：測試機上只要出現一個字，字型檔、排版程式庫、字元貼圖快取就多 8MB。
+- **畫面零文字**，HDMI 那格和長按選單也都只有圖示：測試機上只要出現一個字，字型檔、排版程式庫、字元貼圖快取就多 8MB。
   零文字是 39MB 的前提
 - **只在 Google TV 機型測過**（BenQ GV01 等），其他系統的首頁套件名稱不同，要照手動步驟自己換
-- **除了排順序沒有其他功能**，也不打算加
+- **刻意保持極簡**：只有排順序、隱藏 app、開應用程式資訊，不打算加桌布、狀態列、客製圖示等功能
 
 ## 還原 / 切回原本的首頁
 
@@ -188,7 +196,7 @@ adb shell dumpsys meminfo --package <套件> | grep 'TOTAL PSS'         # --pack
 
 ## 技術架構
 
-單一 Activity，Kotlin 不到 200 行，APK 不到 35KB，不依賴其他 APK。minSdk 21（Android 5.0）、targetSdk 34。
+單一 Activity，約 400 行 Kotlin，APK 不到 50KB，不依賴其他 APK，不宣告任何權限。minSdk 21（Android 5.0）、targetSdk 34。
 
 ## 自己編（fork 才需要）
 
