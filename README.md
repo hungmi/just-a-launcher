@@ -73,8 +73,9 @@ curl -LO https://github.com/hungmi/just-a-launcher/releases/latest/download/inst
 想讓 Claude Code 之類能操作終端機的 agent 代勞，貼給它：
 
 ```text
-幫我執行 curl -LO https://github.com/hungmi/just-a-launcher/releases/latest/download/install.sh && bash install.sh
-每一步用白話解釋你在做什麼，腳本問的問題先問我再回答。
+幫我下載並照這個腳本幫電視裝上 just-a-launcher：
+https://github.com/hungmi/just-a-launcher/releases/latest/download/install.sh
+如果終端支援互動就執行 bash install.sh，不支援互動輸入就讀腳本內容照步驟拆開執行。每一步先用白話解釋並問我確認再做。
 ```
 
 <details>
