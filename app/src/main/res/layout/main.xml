@@ -43,31 +43,41 @@
 
         <ImageView
             android:id="@+id/action_move"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:layout_marginLeft="3dp"
-            android:layout_marginRight="3dp"
-            android:padding="10dp"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginLeft="1dp"
+            android:layout_marginRight="1dp"
+            android:padding="7dp"
             android:src="@drawable/ic_move"
             android:importantForAccessibility="no" />
 
         <ImageView
+            android:id="@+id/action_info"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginLeft="1dp"
+            android:layout_marginRight="1dp"
+            android:padding="7dp"
+            android:src="@drawable/ic_info"
+            android:importantForAccessibility="no" />
+
+        <ImageView
             android:id="@+id/action_hide"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:layout_marginLeft="3dp"
-            android:layout_marginRight="3dp"
-            android:padding="10dp"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginLeft="1dp"
+            android:layout_marginRight="1dp"
+            android:padding="7dp"
             android:src="@drawable/ic_hide"
             android:importantForAccessibility="no" />
 
         <ImageView
             android:id="@+id/action_show_hidden"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:layout_marginLeft="3dp"
-            android:layout_marginRight="3dp"
-            android:padding="10dp"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginLeft="1dp"
+            android:layout_marginRight="1dp"
+            android:padding="7dp"
             android:src="@drawable/ic_show"
             android:importantForAccessibility="no" />
     </LinearLayout>

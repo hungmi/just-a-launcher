@@ -7,8 +7,10 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.graphics.drawable.Drawable
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
@@ -26,9 +28,16 @@ private const val KEY_ORDER = "order"
 private const val KEY_HIDDEN = "hidden"
 private const val KEY_INPUTS = "inputs"
 
-class Tile(val key: String, val label: String, val image: Drawable?, val isBanner: Boolean, val intent: Intent)
+class Tile(
+    val key: String,
+    val label: String,
+    val image: Drawable?,
+    val isBanner: Boolean,
+    val intent: Intent,
+    val packageName: String? = null,
+)
 
-private enum class MenuAction { MOVE, HIDE, SHOW_HIDDEN }
+private enum class MenuAction { MOVE, INFO, HIDE, SHOW_HIDDEN }
 
 class MainActivity : Activity() {
 
@@ -64,6 +73,7 @@ class MainActivity : Activity() {
         menu = findViewById(R.id.menu)
         actionViews = mapOf(
             MenuAction.MOVE to findViewById(R.id.action_move),
+            MenuAction.INFO to findViewById(R.id.action_info),
             MenuAction.HIDE to findViewById(R.id.action_hide),
             MenuAction.SHOW_HIDDEN to findViewById(R.id.action_show_hidden),
         )
@@ -177,8 +187,10 @@ class MainActivity : Activity() {
     }
 
     private fun openMenu(position: Int) {
+        val tile = adapter.items[position]
         val actions = buildList {
             add(MenuAction.MOVE)
+            if (tile.packageName != null) add(MenuAction.INFO)
             // 至少保留一格在首頁，避免全部隱藏後無法再長按打開選單
             if (adapter.count > 1) add(MenuAction.HIDE)
             if (allTiles.any { it.key in hiddenKeys }) add(MenuAction.SHOW_HIDDEN)
@@ -233,6 +245,7 @@ class MainActivity : Activity() {
         closeMenu()
         when (action) {
             MenuAction.MOVE -> startMove(pos)
+            MenuAction.INFO -> openAppInfo(adapter.items[pos])
             MenuAction.HIDE -> hide(adapter.items[pos], pos)
             MenuAction.SHOW_HIDDEN -> {
                 showingHidden = true
@@ -240,6 +253,17 @@ class MainActivity : Activity() {
                 refresh()
                 grid.setSelection(0)
             }
+        }
+    }
+
+    private fun openAppInfo(tile: Tile) {
+        val pkg = tile.packageName ?: return
+        val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", pkg, null))
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        try {
+            startActivity(intent)
+        } catch (e: Exception) {
+            Toast.makeText(this, "${getString(R.string.launch_failed)} ${tile.label}", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -320,7 +344,14 @@ class MainActivity : Activity() {
                     .addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
                     .setComponent(component)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
-                Tile(component.flattenToShortString(), ri.loadLabel(pm).toString(), banner ?: ri.loadIcon(pm), banner != null, launch)
+                Tile(
+                    component.flattenToShortString(),
+                    ri.loadLabel(pm).toString(),
+                    banner ?: ri.loadIcon(pm),
+                    banner != null,
+                    launch,
+                    ri.activityInfo.packageName,
+                )
             }
             .sortedBy { it.label.lowercase() }
 
