@@ -67,7 +67,7 @@ check_tools() {
     apt-get -q update \
       && apt-get -q -y "${dpkgopt[@]}" full-upgrade \
       && apt-get -q -y "${dpkgopt[@]}" install android-tools curl || die "安裝失敗，請手動執行：pkg upgrade 然後 pkg install android-tools curl"
-    for c in adb curl; do command -v "$c" >/dev/null || die "裝了但還是找不到 $c，請重開 Termux 再試。"; done
+    for c in adb curl; do command -v "$c" >/dev/null || die "裝了但還是找不到 ${c}，請重開 Termux 再試。"; done
     curl --version >/dev/null 2>&1 || die "curl 還是跑不起來，請重開 Termux 再試。"
     return
   else
@@ -234,7 +234,7 @@ check_tv() {
   model=$(sh_tv getprop ro.product.model)
   sdk=$(sh_tv getprop ro.build.version.sdk)
   lb=$(sh_tv pm list features | grep -c android.software.leanback)
-  say "裝置：$model（Android SDK $sdk）"
+  say "裝置：${model}（Android SDK ${sdk}）"
   [ "${sdk:-0}" -ge 21 ] || die "Android 版本太舊（SDK $sdk < 21），不支援。"
   [ "$lb" -ge 1 ] || die "這不是 Android TV（沒有 leanback），不支援。"
 }
@@ -246,7 +246,7 @@ do_install() {
   say "目前的首頁：$before"
   if [ "$before" != "$HOME_ACT" ] && is_component "$before"; then
     printf '%s\n' "$before" > "$STATE"
-    note "已記到 $STATE，還原時會用"
+    note "已記到 ${STATE}，還原時會用"
   fi
 
   step "下載並安裝 just-a-launcher？"
@@ -274,7 +274,7 @@ do_install() {
   esac
 
   say "這是 Google TV 機型，set-home-activity 對它無效，要停用原本的首頁"
-  note "會停用兩個套件：$LAUNCHERX（Google TV 首頁）和 $SETUPWRAITH（設定精靈）。"
+  note "會停用兩個套件：${LAUNCHERX}（Google TV 首頁）和 ${SETUPWRAITH}（設定精靈）。"
   note "兩個都要停，只停第一個 HOME 會變黑畫面。之後要新增 Google 帳號時再暫時啟用 setupwraith（見 README）。"
   note "可用 bash install.sh --restore 全部還原。"
   step "停用這兩個套件？"
@@ -282,7 +282,7 @@ do_install() {
   sh_tv pm disable-user --user 0 "$SETUPWRAITH"; reconnect
   sh_tv cmd package set-home-activity --user 0 "$HOME_ACT" >/dev/null
   now=$(current_home)
-  [ "$now" = "$HOME_ACT" ] || die "還是不行，首頁：$now。請到 $REPO/issues 貼上這段輸出。"
+  [ "$now" = "$HOME_ACT" ] || die "還是不行，首頁：${now}。請到 $REPO/issues 貼上這段輸出。"
   finish
 }
 installed_version() { sh_tv dumpsys package "$PKG" | awk -F= '/versionName=/{print $2; exit}'; }
